@@ -1,0 +1,35 @@
+---
+// Starlight’s original PageTitle is just the <h1> below (its PAGE_TITLE_ID
+// constant is "_top"). The creation date comes from the `date` frontmatter
+// field added to the docs schema in src/content.config.ts.
+const { entry } = Astro.locals.starlightRoute;
+const rawDate = (entry.data as { date?: unknown }).date;
+const parsed = rawDate ? new Date(rawDate as string | Date) : null;
+const created = parsed && !isNaN(parsed.getTime()) ? parsed : null;
+---
+
+<h1 id="_top">{entry.data.title}</h1>
+{
+	created && (
+		<p class="created">
+			<time datetime={created.toISOString()}>创建于 {created.toISOString().slice(0, 10)}</time>
+		</p>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		h1 {
+			margin-top: 1rem;
+			font-size: var(--sl-text-h1);
+			line-height: var(--sl-line-height-headings);
+			font-weight: 600;
+			color: var(--sl-color-white);
+		}
+		.created {
+			margin-top: 0.4rem;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-gray-3);
+		}
+	}
+</style>

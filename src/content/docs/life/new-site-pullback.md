@@ -28,9 +28,7 @@ tags: []
 | 背后的公司，必须足够的大，可以跨越经济周期 | 别因为公司倒闭，导致服务没了 |
 | saas 优于 自建的服务 | 花点钱能解决的事情，就不要自己折腾了 |
 | 向公司使用的文档软件靠拢 | 多人使用的场景更复杂，功能更多。 |
-| 优先选择国外的服务 | - 国内有言论控制，可能写个翻墙的文档都不行  
-- 国内的网站还得备案。  
-- 国内的 saas 及时目前可以提供 公网访问和 SEO，说不定哪天因为不可抗力就被关了。 |
+| 优先选择国外的服务 | - 国内有言论控制，可能写个翻墙的文档都不行<br>- 国内的网站还得备案。<br>- 国内的 saas 及时目前可以提供 公网访问和 SEO，说不定哪天因为不可抗力就被关了。 |
 | 可选：支持多种语言 | 一份内容，可以便捷的切换成不同的语言，以应对国内外的访问。 |
 | 可选：支持版本控制 | 这里的版本控制，不是单个文档的历史版本。而是值，对于api 文档的话，有个版本控制会比较方便。 |
 
@@ -42,14 +40,7 @@ tags: []
 
 | 软件/服务 | 价格 | 备注 |
 | --- | --- | --- |
-| 语雀 | 公网访问的话，需要 99/年 | - 尝试了下，确实可以公网访问。  
-- 但是，不支持被搜索引擎抓取。(测试方法：site:yuque.com)  
-- 充值后，没有退款入口，哈哈  
-- 语雀不适合写博客，但是日常使用还是非常方便的。而且，它的价格便宜，也适合作为公司内部的文档平台。  
-- 背靠阿里，服务还是有一定保障的。 |
-| confluence cloud | 公网访问的话，需要 6.7刀/月 | - 可以公网访问  
-- 但是它的 SEO 非常糟糕，我的服务上线了20多天，使用site 方式，还是访问不到。而且，不支持，将自己的空间，添加到 google search console 中：[Add Confluence\[on-demand\] to my account Google Sea…](https://community.atlassian.com/forums/Confluence-questions/Add-Confluence-on-demand-to-my-account-Google-Search-Console/qaq-p/711462)  
-- 国内访问会比较慢。价格也比语雀高。  
-- 背后的公司在纳斯达克100里面，服务还是有保障的。 |
+| 语雀 | 公网访问的话，需要 99/年 | - 尝试了下，确实可以公网访问。<br>- 但是，不支持被搜索引擎抓取。(测试方法：site:yuque.com)<br>- 充值后，没有退款入口，哈哈<br>- 语雀不适合写博客，但是日常使用还是非常方便的。而且，它的价格便宜，也适合作为公司内部的文档平台。<br>- 背靠阿里，服务还是有一定保障的。 |
+| confluence cloud | 公网访问的话，需要 6.7刀/月 | - 可以公网访问<br>- 但是它的 SEO 非常糟糕，我的服务上线了20多天，使用site 方式，还是访问不到。而且，不支持，将自己的空间，添加到 google search console 中：[Add Confluence\[on-demand\] to my account Google Sea…](https://community.atlassian.com/forums/Confluence-questions/Add-Confluence-on-demand-to-my-account-Google-Search-Console/qaq-p/711462)<br>- 国内访问会比较慢。价格也比语雀高。<br>- 背后的公司在纳斯达克100里面，服务还是有保障的。 |
 
 得，最后还是使用的 wordpress。目前，它大体也够用了。

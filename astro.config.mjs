@@ -17,6 +17,7 @@ export default defineConfig({
 			components: {
 				Sidebar: './src/components/overrides/Sidebar.astro',
 				Footer: './src/components/overrides/Footer.astro',
+				PageTitle: './src/components/overrides/PageTitle.astro',
 			},
 			social: [{ icon: 'rss', label: 'RSS', href: '/rss.xml' }],
 			head: [
