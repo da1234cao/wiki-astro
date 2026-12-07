@@ -8,9 +8,28 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'da1234cao',
+			locales: {
+				root: {
+					label: '简体中文',
+					lang: 'zh-CN',
+				},
+			},
 			components: {
 				Sidebar: './src/components/overrides/Sidebar.astro',
+				Footer: './src/components/overrides/Footer.astro',
 			},
+			social: [{ icon: 'rss', label: 'RSS', href: '/rss.xml' }],
+			head: [
+				{
+					tag: 'script',
+					attrs: { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-HGP7XGDFZ7' },
+				},
+				{
+					tag: 'script',
+					content:
+						"window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-HGP7XGDFZ7');",
+				},
+			],
 			sidebar: [
 				{ label: '计算机', items: [{ autogenerate: { directory: 'computer' } }] },
 				{ label: '健康', items: [{ autogenerate: { directory: 'health' } }] },
