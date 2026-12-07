@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+	section: string;
+}
+
+const { section } = Astro.props;
+
+const entries = await getCollection('docs', (entry) => entry.id.startsWith(section + '/'));
+
+const parseDate = (value: Date | undefined): Date | null => {
+	if (!value) return null;
+	const date = new Date(value);
+	return isNaN(date.getTime()) ? null : date;
+};
+
+// Starlight’s docs loader derives entry ids from slugs, stripping a trailing
+// “/index” — so a subsection’s index page has exactly the subsection’s id
+// (e.g. “computer/network”). Detect index files by path to exclude them from
+// the article list, and use id equality to find each subsection’s title.
+const isIndexFile = (entry: { id: string; filePath: string }): boolean =>
+	entry.id === section || /(^|\/)index\.[^/]+$/.test(entry.filePath.replace(/\\/g, '/'));
+
+// Articles directly in this section (one level only, excluding index pages).
+const articles = entries
+	.filter(
+		(entry) =>
+			!isIndexFile(entry) && !entry.id.slice(section.length + 1).includes('/')
+	)
+	.map((entry) => ({ entry, date: parseDate(entry.data.date) }))
+	.sort((a, b) => {
+		if (a.date && b.date) return b.date.getTime() - a.date.getTime();
+		if (a.date) return -1;
+		if (b.date) return 1;
+		return a.entry.id.localeCompare(b.entry.id);
+	});
+
+// Direct child subsections, titled by their index page when one exists.
+const subsections = new Map<string, { title: string; count: number }>();
+for (const entry of entries) {
+	const rest = entry.id.slice(section.length + 1);
+	const slash = rest.indexOf('/');
+	if (slash === -1) continue;
+	const subPath = `${section}/${rest.slice(0, slash)}`;
+	if (!subsections.has(subPath)) {
+		const indexEntry = entries.find((e) => e.id === subPath);
+		const count = entries.filter((e) => e.id.startsWith(subPath + '/')).length;
+		subsections.set(subPath, {
+			title: indexEntry?.data.title ?? rest.slice(0, slash),
+			count,
+		});
+	}
+}
+---
+
+{
+	subsections.size > 0 && (
+		<div class="grid">
+			{[...subsections].map(([path, { title, count }]) => (
+				<a class="card" href={`/${path}/`}>
+					<span class="card-title">{title}</span>
+					<span class="card-count">{count} 篇</span>
+				</a>
+			))}
+		</div>
+	)
+}
+
+{
+	articles.length > 0 && (
+		<ul class="timeline">
+			{articles.map(({ entry, date }) => (
+				<li>
+					<span class="dot" aria-hidden="true" />
+					{date && <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time>}
+					<a href={`/${entry.id}/`}>{entry.data.title}</a>
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		.grid {
+			display: grid;
+			gap: 1rem;
+			grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+			margin-block-end: 1.5rem;
+		}
+
+		.card {
+			display: flex;
+			flex-direction: column;
+			gap: 0.35rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+			padding: 0.9rem 1rem;
+			text-decoration: none;
+		}
+
+		.card:hover {
+			border-color: var(--sl-color-accent);
+		}
+
+		.card-title {
+			font-weight: 600;
+			color: var(--sl-color-white);
+		}
+
+		.card-count {
+			font-size: var(--sl-text-xs);
+			color: var(--sl-color-gray-3);
+		}
+
+		.timeline {
+			list-style: none;
+			padding-inline-start: 0;
+			border-inline-start: 2px solid var(--sl-color-gray-5);
+		}
+
+		.timeline li {
+			position: relative;
+			padding-block: 0.3rem;
+			padding-inline-start: 1.4rem;
+		}
+
+		.dot {
+			position: absolute;
+			inset-inline-start: -7px;
+			inset-block-start: 0.8rem;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			background: var(--sl-color-accent);
+		}
+
+		.timeline time {
+			display: inline-block;
+			min-inline-size: 6.5rem;
+			margin-inline-end: 0.6rem;
+			color: var(--sl-color-gray-3);
+			font-size: var(--sl-text-xs);
+		}
+
+		.timeline a {
+			color: var(--sl-color-text-accent);
+			text-decoration: none;
+		}
+
+		.timeline a:hover {
+			text-decoration: underline;
+		}
+	}
+</style>

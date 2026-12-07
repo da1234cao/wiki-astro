@@ -1,0 +1,222 @@
+---
+import { getCollection } from 'astro:content';
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+
+// Minimal local mirror of Starlight’s internal SidebarEntry type, which is not
+// exported from the package. Badges are omitted (this site doesn’t use them).
+interface SidebarLinkEntry {
+	type: 'link';
+	label: string;
+	href: string;
+	isCurrent?: boolean;
+	collapsed?: boolean;
+	attrs: Record<string, string | number | boolean | null | undefined>;
+}
+
+interface SidebarGroupEntry {
+	type: 'group';
+	label: string;
+	entries: SidebarEntry[];
+	collapsed: boolean;
+}
+
+type SidebarEntry = SidebarLinkEntry | SidebarGroupEntry;
+
+interface Props {
+	sublist: SidebarEntry[];
+	nested?: boolean;
+}
+
+const { sublist, nested } = Astro.props;
+
+const hasCurrent = (group: SidebarGroupEntry): boolean =>
+	group.entries.some((entry) => entry.isCurrent || (entry.type === 'group' && hasCurrent(entry)));
+
+// Sort a group’s children by frontmatter date, newest first. Groups are ranked
+// by their newest article. Only child lists are sorted — the top-level
+// category order from the config is left untouched.
+const docs = await getCollection('docs');
+const dateById = new Map(
+	docs.map((entry) => [entry.id, entry.data.date ? new Date(entry.data.date).getTime() : 0])
+);
+
+const timeOf = (entry: SidebarEntry): number => {
+	if (entry.type === 'link') {
+		return dateById.get(entry.href.replace(/^\//, '').replace(/\/$/, '')) ?? 0;
+	}
+	return Math.max(0, ...entry.entries.map(timeOf));
+};
+
+const sortByDate = (entries: SidebarEntry[]): SidebarEntry[] =>
+	[...entries].sort((a, b) => timeOf(b) - timeOf(a));
+
+// A group’s index page shows up as a direct child link whose href is the
+// common directory prefix of all its siblings (e.g. /computer/network/).
+// Use it as the group label’s href and hide it from the child list.
+const hrefStartsWith = (entry: SidebarEntry, prefix: string): boolean =>
+	entry.type === 'link'
+		? entry.href.startsWith(prefix)
+		: entry.entries.every((child) => hrefStartsWith(child, prefix));
+
+const findIndexEntry = (group: SidebarGroupEntry): SidebarLinkEntry | undefined =>
+	group.entries
+		.filter((entry): entry is SidebarLinkEntry => entry.type === 'link')
+		.find((link) => group.entries.every((entry) => entry === link || hrefStartsWith(entry, link.href)));
+---
+
+<ul class:list={{ 'top-level': !nested }}>
+	{
+		sublist.map((entry) => {
+			const indexEntry = entry.type === 'group' ? findIndexEntry(entry) : undefined;
+			const childEntries =
+				entry.type === 'group' && indexEntry
+					? entry.entries.filter((child) => child !== indexEntry)
+					: entry.entries;
+			return (
+				<li>
+					{entry.type === 'link' ? (
+						<a
+							href={entry.href}
+							aria-current={entry.isCurrent ? 'page' : undefined}
+							class:list={[{ large: !nested }, entry.attrs.class]}
+							{...entry.attrs}
+						>
+							<span>{entry.label}</span>
+						</a>
+					) : (
+						<details open={hasCurrent(entry) || !entry.collapsed}>
+							<summary>
+								{indexEntry ? (
+									<a
+										href={indexEntry.href}
+										class="group-label large"
+										aria-current={indexEntry.isCurrent ? 'page' : undefined}
+									>
+										<span>{entry.label}</span>
+									</a>
+								) : (
+									<span class="group-label">
+										<span class="large">{entry.label}</span>
+									</span>
+								)}
+								<svg
+									class="caret"
+									aria-hidden="true"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									style="--sl-icon-size: 1.25rem"
+								>
+									<path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z" />
+								</svg>
+							</summary>
+							<SidebarRestorePoint />
+							<Astro.self sublist={sortByDate(childEntries)} nested />
+						</details>
+					)}
+				</li>
+			);
+		})
+	}
+</ul>
+
+<style>
+	@layer starlight.core {
+		ul {
+			--sl-sidebar-item-padding-inline: 0.5rem;
+			list-style: none;
+			padding: 0;
+		}
+
+		li {
+			overflow-wrap: anywhere;
+		}
+
+		ul ul li {
+			margin-inline-start: var(--sl-sidebar-item-padding-inline);
+			border-inline-start: 1px solid var(--sl-color-hairline-light);
+			padding-inline-start: var(--sl-sidebar-item-padding-inline);
+		}
+
+		.large {
+			font-size: var(--sl-text-lg);
+			font-weight: 600;
+			color: var(--sl-color-white);
+		}
+
+		.top-level > li + li {
+			margin-top: 0.75rem;
+		}
+
+		summary {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0.2em var(--sl-sidebar-item-padding-inline);
+			line-height: 1.4;
+			cursor: pointer;
+			user-select: none;
+		}
+		summary::marker,
+		summary::-webkit-details-marker {
+			display: none;
+		}
+
+		.caret {
+			transition: transform 0.2s ease-in-out;
+			flex-shrink: 0;
+		}
+		:global([dir='rtl']) .caret {
+			transform: rotateZ(180deg);
+		}
+		[open] > summary .caret {
+			transform: rotateZ(90deg);
+		}
+
+		a {
+			display: block;
+			border-radius: 0.25rem;
+			text-decoration: none;
+			color: var(--sl-color-gray-2);
+			padding: 0.3em var(--sl-sidebar-item-padding-inline);
+			line-height: 1.4;
+		}
+
+		a:hover,
+		a:focus {
+			color: var(--sl-color-white);
+		}
+
+		[aria-current='page'],
+		[aria-current='page']:hover,
+		[aria-current='page']:focus {
+			font-weight: 600;
+			color: var(--sl-color-text-invert);
+			background-color: var(--sl-color-text-accent);
+		}
+
+		a > *:not(:last-child),
+		.group-label > *:not(:last-child) {
+			margin-inline-end: 0.25em;
+		}
+
+		summary a.group-label {
+			display: flex;
+			align-items: center;
+			padding: 0;
+		}
+
+		@media (min-width: 50rem) {
+			.top-level > li + li {
+				margin-top: 0.5rem;
+			}
+			.large {
+				font-size: var(--sl-text-base);
+			}
+			a {
+				font-size: var(--sl-text-sm);
+			}
+		}
+	}
+</style>
