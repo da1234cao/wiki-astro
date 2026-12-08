@@ -90,7 +90,7 @@ perf script flamegraph -p 740280 sleep 10
 
 # 虚拟机中使用perf
 
-如果有运行的时候报错，或者无法收集信息，可以参考：[vmware中的perf报错 – da1234cao](vmware-perf-error.md)
+如果有运行的时候报错，或者无法收集信息，可以参考：[vmware中的perf报错 – da1234cao](/computer/software/vmware-perf-error/)
 
 # 其他
 

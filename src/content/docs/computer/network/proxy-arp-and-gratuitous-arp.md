@@ -6,7 +6,7 @@ tags:
 ---
 ## 前言
 
-在上一篇中([ARP 介绍（一）](arp-introduction.md))，我们介绍 ARP，这一链路层协议，用于将 IP 映射成 MAC，以将使得数据包可以在以太网中传播。
+在上一篇中([ARP 介绍（一）](/computer/network/arp-introduction/))，我们介绍 ARP，这一链路层协议，用于将 IP 映射成 MAC，以将使得数据包可以在以太网中传播。
 
 本文，将介绍 APR 的其他应用场景：proxy ARP、gratuitous ARP
 

@@ -99,7 +99,7 @@ pipx run cowsay -t mooo
 
 `venv` 中的 python 版本，是创建 venv 的 python 版本。想要有不同 python 版本的 venv，首先是需要安装不同版本的python。
 
-如果是以前，我可能会选择使用 [python版本管理 - pyenv - da1234cao](python-version-management-with-pyenv.md) 。
+如果是以前，我可能会选择使用 [python版本管理 - pyenv - da1234cao](/computer/software/python-version-management-with-pyenv/) 。
 
 但是在国内的网络环境下，我似乎更喜欢先安装不同版本的 python ，然后再创建需要的 venv 。
 

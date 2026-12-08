@@ -54,7 +54,7 @@ root@localhost ~# ip address show enp1s0f0np0
 
 通常使用 `nmcli` 来配网络信息，倒不怎么用来查看网卡网卡信息。
 
-配置静态 `IP` 过程可参考： [https://www.da1234cao.space/linux-静态ip的配置/](configuring-a-static-ip-on-linux.md)
+配置静态 `IP` 过程可参考： [https://www.da1234cao.space/linux-静态ip的配置/](/computer/software/configuring-a-static-ip-on-linux/)
 
 ## lshw
 

@@ -92,4 +92,4 @@ crontab -l
 
 ## 思路三：配置静态IP
 
-静态IP不会失效：[linux 静态ip的配置](configuring-a-static-ip-on-linux.md)
+静态IP不会失效：[linux 静态ip的配置](/computer/software/configuring-a-static-ip-on-linux/)

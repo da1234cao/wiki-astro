@@ -48,4 +48,4 @@ DNS的问题解决了，但是我现在不想敲代码了，哈哈。
 
 # reference
 
-- [linux 静态ip的配置 – da1234cao](configuring-a-static-ip-on-linux.md)
+- [linux 静态ip的配置 – da1234cao](/computer/software/configuring-a-static-ip-on-linux/)

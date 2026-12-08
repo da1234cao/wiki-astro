@@ -12,7 +12,7 @@ tags:
 
 接着，我们将从内核源码的角度，感受下 tproxy 背后的原理。
 
-注：在开始本文之间，需要对 iptables 有简单的了解，[nftables的简单使用 – da1234cao](basic-use-of-nftables.md)
+注：在开始本文之间，需要对 iptables 有简单的了解，[nftables的简单使用 – da1234cao](/computer/network/basic-use-of-nftables/)
 
 # tproxy 简介
 

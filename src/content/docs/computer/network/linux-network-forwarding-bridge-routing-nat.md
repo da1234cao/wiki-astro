@@ -8,7 +8,7 @@ tags:
 
 ## 前言
 
-二层的交换机, 三层的路由和nat, 每个单独来看的话，我们似乎都能明白它的大致原理。我之前整理过一篇 [交换机简介](./switch-introduction.md), 也 [vibe coding 过一个 demo switch](https://github.com/da1234cao/vibe-switch/blob/main/README_zh.md)。
+二层的交换机, 三层的路由和nat, 每个单独来看的话，我们似乎都能明白它的大致原理。我之前整理过一篇 [交换机简介](/computer/network/switch-introduction/), 也 [vibe coding 过一个 demo switch](https://github.com/da1234cao/vibe-switch/blob/main/README_zh.md)。
 
 但是，当一个系统中，这些功能全部开启的时候，这其中的网络转发过程，就值得考虑考虑了。
 
@@ -39,7 +39,7 @@ tags:
 
 上面只是一些结论，如果想要了解的更深入一些，则需要从 nftables/netfilter 的层次去了解。
 
-我曾经梳理过，当时也没梳理明白: [iptables的基本使用](./basic-use-of-iptables.md) , [nftables的基本使用](./basic-use-of-nftables.md)
+我曾经梳理过，当时也没梳理明白: [iptables的基本使用](/computer/network/basic-use-of-iptables/) , [nftables的基本使用](/computer/network/basic-use-of-nftables/)
 
 现在理解的稍微好点, 但也没好多少。
 

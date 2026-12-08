@@ -162,7 +162,7 @@ char LICENSE[] SEC("license") = "GPL";
 4. 创建 umem 资源（即mempool资源）。
 5. 每个队列创建和绑定一个 xsk。每个 xsk 有一组 rx ring,tx ring,fill ring,complete ring。它们从 local cache 中获取 buffer 指针。
 6. 向 fill ring 中填充资源、从 rx ring 中提取数据包、处理数据包、将处理后的数据包写入 tx ring 中、将 complete ring 中的 资源放回local cache中。
-7. 修改后的数据包，需要重新计算校验和。关于校验和的计算，可以参考：[Computing the Internet Checksum - da1234cao](computing-the-internet-checksum.md)
+7. 修改后的数据包，需要重新计算校验和。关于校验和的计算，可以参考：[Computing the Internet Checksum - da1234cao](/computer/network/computing-the-internet-checksum/)
 
 ```
 extern "C" {
@@ -789,5 +789,5 @@ PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
 3. 我个人感觉 af xdp 这套接口设计的并不好，或者说 libxdp 的这套封装并不好。当然，只是菜鸟之见，也许是不得不这么做。好的设计，应该参考 dpdk mempool + ring 的方法。将 mempool 的指针存储在ring中。当ring需要分配内存时，自动从 mempool 中获取。屏蔽用户的感知。屏蔽用户手动管理local cache。
 4. 因为我没有去看 ICMP RFC 文档，没有阅读内核和其他的ICMP应答示例，所以本文只是一个简单的ICMP应答。
 5. 本文使用了cmake来构建项目。用它来构建 ebpf 程序，拉取和构建libxdp源码。（因为rocky9 上，包管理器中没有 libxdp debuginfo 的包，遇到问题的时候，没法调试libxdp）。在构建C/C++ 项目的时候，我们应该摒弃Makefile。
-6. cmake 构建 ebpf 的时，没法将其构建过程，写入到 compile_commands 中。因为是调用外部clang命令进行构建的。初非我们使用 bear。但是 bear 在增量构建时，原有的内容会被覆盖。关于 clangd 的相关介绍，可以参考：[clangd 的简单使用 - da1234cao](../software/basic-use-of-clangd.md)
+6. cmake 构建 ebpf 的时，没法将其构建过程，写入到 compile_commands 中。因为是调用外部clang命令进行构建的。初非我们使用 bear。但是 bear 在增量构建时，原有的内容会被覆盖。关于 clangd 的相关介绍，可以参考：[clangd 的简单使用 - da1234cao](/computer/software/basic-use-of-clangd/)
 7. 本文没有涉及 af_xdp 中 headroom, wakeup 等选项的使用。用到时，再查查。

@@ -43,7 +43,7 @@ ssh-keygen -t rsa -b 4096 -C "id_rsa_common"
 
 # 将密钥存放在keepass xc 中
 
-相关链接：[keepass密码管理器使用 – da1234cao](using-keepass-password-manager.md) 、[KeePass如何搭配坚果云实现多设备同步？ | 坚果云帮助中心](https://help.jianguoyun.com/?p=3348)
+相关链接：[keepass密码管理器使用 – da1234cao](/computer/software/using-keepass-password-manager/) 、[KeePass如何搭配坚果云实现多设备同步？ | 坚果云帮助中心](https://help.jianguoyun.com/?p=3348)
 
 ## windows上启用ssh-agent服务
 

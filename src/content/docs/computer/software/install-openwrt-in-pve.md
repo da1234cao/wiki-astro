@@ -8,7 +8,7 @@ tags:
 
 ## 前言
 
-我之前买了一个小主机([小主机的购买与初始化](../../life/buying-and-setting-up-a-mini-pc.md))。前段时间，找工作期间，无聊，给它刷上了 PVE。
+我之前买了一个小主机([小主机的购买与初始化](/life/buying-and-setting-up-a-mini-pc/))。前段时间，找工作期间，无聊，给它刷上了 PVE。
 
 我在 vultr 上有个服务器，每个月10刀。考虑到以后的失业，节省点花钱，我把这个服务给停了。有的服务，我现在部署在我的小主机上。为了外部可以访问，使用了 cloudflare tunnel 穿透到内网，内网使用 1panel 上的 openresty 反向代理多个服务。
 

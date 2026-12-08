@@ -6,7 +6,7 @@ tags:
 ---
 # 前言
 
-平时在工作中，接触到的还基本是 [iptables](basic-use-of-iptables.md) 。
+平时在工作中，接触到的还基本是 [iptables](/computer/network/basic-use-of-iptables/) 。
 
 [nftables](https://www.netfilter.org/projects/nftables/index.html) 是 `iptables`的继任者。自 Linux 内核 3.13 开始，`nftables`即得到了支持，现在已经挺成熟的了。
 

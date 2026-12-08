@@ -8,7 +8,7 @@ tags:
 
 ## 前言
 
-之前，计算过三层/四层的校验和：[computing-the-internet-checksum](./computing-the-internet-checksum.md)，它的校验和计算在 RFC 中定义。
+之前，计算过三层/四层的校验和：[computing-the-internet-checksum](/computer/network/computing-the-internet-checksum/)，它的校验和计算在 RFC 中定义。
 
 二层校验和的定义，在[IEEE 802.3](https://ieeexplore.ieee.org/document/9844436/versions#versions)中定义(我没看过)。 日常情况下，我们是不会感知到二层的校验和的。即使抓包，我们也看不到二层的校验和。网卡驱动会为我们剥掉二层的校验和。
 
