@@ -1,6 +1,6 @@
 ---
 title: "strongswan实验"
-date: "2026-12-09"
+date: "2026-12-09 22:07"
 description: "使用 strongSwan（swanctl/VICI）搭建 IKEv2 站点到站点 IPsec 隧道实验：证书签发、swanctl 配置、策略路由 220 表问题排查，以及 XFRM 策略与数据包流程解读"
 tags:
   - network
@@ -113,7 +113,7 @@ install -m600 vm2-key.pem  /etc/swanctl/private/vm2-key.pem
 
 外层的 `vm1-vm2` 是 connection（IKE SA）名，内层 children 下的 `net-10-1-to-10-2` 是 CHILD SA 名。
 
-```conf
+```json
 connections {
    vm1-vm2 {
       local_addrs  = 10.0.0.1
