@@ -2,6 +2,7 @@
 import EditLink from 'virtual:starlight/components/EditLink';
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
+const giscusLang = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'zh-CN';
 ---
 
 <footer class="sl-flex">
@@ -26,7 +27,7 @@ import Pagination from 'virtual:starlight/components/Pagination';
 		data-emit-metadata="0"
 		data-input-position="top"
 		data-theme="preferred_color_scheme"
-		data-lang="zh-CN"
+		data-lang={giscusLang}
 		crossorigin="anonymous"
 		async></script>
 </div>

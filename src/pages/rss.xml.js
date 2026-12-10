@@ -5,7 +5,12 @@ export async function GET(context) {
 	const docs = await getCollection('docs');
 
 	const items = docs
-		.filter((entry) => entry.id !== 'index' && !/(^|\/)index\.[^/]+$/.test(entry.filePath))
+		.filter(
+			(entry) =>
+				!entry.id.startsWith('en/') &&
+				entry.id !== 'index' &&
+				!/(^|\/)index\.[^/]+$/.test(entry.filePath)
+		)
 		.map((entry) => ({
 			title: entry.data.title,
 			description: entry.data.description,

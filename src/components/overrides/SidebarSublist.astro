@@ -40,9 +40,14 @@ const dateById = new Map(
 	docs.map((entry) => [entry.id, entry.data.date ? new Date(entry.data.date).getTime() : 0])
 );
 
+const dateForHref = (href: string): number => {
+	const id = href.replace(/^\//, '').replace(/\/$/, '');
+	return dateById.get(id) ?? (id.startsWith('en/') ? dateById.get(id.slice(3)) : undefined) ?? 0;
+};
+
 const timeOf = (entry: SidebarEntry): number => {
 	if (entry.type === 'link') {
-		return dateById.get(entry.href.replace(/^\//, '').replace(/\/$/, '')) ?? 0;
+		return dateForHref(entry.href);
 	}
 	return Math.max(0, ...entry.entries.map(timeOf));
 };

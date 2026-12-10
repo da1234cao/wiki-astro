@@ -3,6 +3,7 @@
 // constant is "_top"). The creation date comes from the `date` frontmatter
 // field added to the docs schema in src/content.config.ts.
 const { entry } = Astro.locals.starlightRoute;
+const isEnglish = Astro.locals.starlightRoute.locale === 'en';
 const rawDate = (entry.data as { date?: unknown }).date;
 const parsed = rawDate ? new Date(rawDate as string | Date) : null;
 const created = parsed && !isNaN(parsed.getTime()) ? parsed : null;
@@ -12,7 +13,7 @@ const created = parsed && !isNaN(parsed.getTime()) ? parsed : null;
 {
 	created && (
 		<p class="created">
-			<time datetime={created.toISOString()}>创建于 {created.toISOString().slice(0, 10)}</time>
+			<time datetime={created.toISOString()}>{isEnglish ? 'Created on' : '创建于'} {created.toISOString().slice(0, 10)}</time>
 		</p>
 	)
 }
